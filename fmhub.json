@@ -1,0 +1,10 @@
+{
+  "what": "The Roland D-50's sound on the FM-1: 16 voices at 32 kHz in stereo, with its partials, chorus, EQ and reverb, every key mode and Chase Play. No Roland data inside: you load your own from the web page. Free web editor to change the sounds. Not affiliated with Roland.",
+  "author": "DspFreaks",
+  "kinds": [
+    "synth"
+  ],
+  "editor": "https://fm1-d50-lite.pages.dev/",
+  "image": "docs/img/screen.png",
+  "color": "#8FCAF5"
+}

@@ -163,7 +163,7 @@ Roland and D-50 are trademarks of Roland Corporation. M-VAVE and FM-1 are tradem
 
 ## Thanks
 
-To [mwedmark](https://github.com/mwedmark) for the advances in bringing the D-50 to the FM-1.
+To [mwedmark](https://github.com/mwedmark) for the advances in bringing the D-50 to the FM-1: this firmware is a modified version of the project, [fm1-d50](https://github.com/mwedmark/fm1-d50).
 
 To Michi71 for the PicoFaceD5 engine, and to Charles Vestal and Leo Kuroshita for the platform.
 

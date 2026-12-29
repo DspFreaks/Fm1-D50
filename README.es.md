@@ -144,7 +144,7 @@ Roland y D-50 son marcas de Roland Corporation. M-VAVE y FM-1 son marcas de sus 
 
 ## Gracias
 
-A [mwedmark](https://github.com/mwedmark) por los avances al llevar el D-50 al FM-1.
+A [mwedmark](https://github.com/mwedmark) por los avances al llevar el D-50 al FM-1: este firmware es una versión modificada del proyecto, [fm1-d50](https://github.com/mwedmark/fm1-d50).
 
 A Michi71 por el motor PicoFaceD5, y a Charles Vestal y Leo Kuroshita por la plataforma.
 
