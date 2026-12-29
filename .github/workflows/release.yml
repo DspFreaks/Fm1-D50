@@ -1,0 +1,91 @@
+# Fm1-D50's firmware and its install page, built on GitHub from the source of the run's commit with tools/dspfreaks/build.sh.
+#   A tag vX.Y builds version X.Y, publishes it as that tag's release and puts its install page in the gh-pages branch.
+#   A push to develop, or starting it by hand (Actions > firmware > Run workflow), only builds: the package is kept in the run, and
+#   nothing is published. main is the official version, and the tags are made from it.
+#
+# No Roland data is on GitHub: the build has none, and stops if it finds any. Everybody loads their own (INSTALL.md).
+# What it downloads is fixed and checked: fm1-base and felucca-bsp by commit (tools/ci/fetch_platform.sh), JieLi's toolchain and the
+# three files of its SDK by SHA-256.
+name: firmware
+
+on:
+  push:
+    tags: ['v*']
+    branches: [develop]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: the version to build, to try it (nothing is published)
+        default: '1.1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firmware-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write          # the release and the gh-pages branch
+      id-token: write          # the signature that says it was built here
+      attestations: write
+    env:
+      VERSION: ${{ github.ref_type == 'tag' && github.ref_name || inputs.version || '1.1' }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Build the firmware and the install page
+        run: |
+          set -euo pipefail
+          version="${VERSION#v}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+$ ]] || { echo "not a version: $version"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq git curl xz-utils make python3-pil libfribidi0 libraqm0 >/dev/null
+          export PATH="/usr/bin:$PATH"          # the system's Python, the one with Pillow
+          for i in 1 2 3; do WORK="$RUNNER_TEMP/platform" bash tools/dspfreaks/build.sh "$version" && break; [ $i -lt 3 ] || exit 1; echo "again in 30 s (a download may have failed)"; sleep 30; done
+
+      - name: No Roland data in what is published
+        run: |
+          set -euo pipefail
+          if find dist -iname '*.fdat' -o -iname '*.fmd5' -o -iname '*.syx' -o -iname '*-res.bin' | grep -q .; then echo 'D-50 data in dist'; exit 1; fi
+          test "$(stat -c %s "dist/fm1-d50v$VERSION.fwsc")" -lt 400000       # (with the data it is over 800 000 bytes)
+          cmp "dist/fm1-d50v$VERSION.fwsc" "dist/page/firmware/fm1-d50-$VERSION.fwsc"
+          cd dist && sha256sum "fm1-d50v$VERSION.fwsc" | tee SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
+        with:
+          name: fm1-d50
+          path: dist
+          include-hidden-files: true
+
+      - if: github.ref_type == 'tag'
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be   # v2.4.0
+        with:
+          subject-path: dist/*.fwsc
+
+      - name: Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$GITHUB_REF_NAME" "dist/fm1-d50v$VERSION.fwsc" dist/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Fm1-D50 $VERSION" --notes-file "docs/releases/$GITHUB_REF_NAME.md"
+
+      - name: Install page
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd dist/page
+          git init -q -b gh-pages && git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Install page $VERSION, from ${GITHUB_SHA::7}"
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages

@@ -1,0 +1,38 @@
+/* Fm1-D50 (DspFreaks): the site in the FM-1 view's style, "B1": black, ice blue, Barlow Semi Condensed.
+   Added to every page after its own style (tools/dspfreaks/make_page.sh); html:root:not(#x) outranks each page's :root
+   rules, light, dark and data-theme alike. */
+@font-face { font-family: "Barlow SC"; font-weight: 500; src: url("FONTS/BarlowSemiCondensed-Medium.ttf"); }
+@font-face { font-family: "Barlow SC"; font-weight: 600; src: url("FONTS/BarlowSemiCondensed-SemiBold.ttf"); }
+@font-face { font-family: "Barlow SC"; font-weight: 700; src: url("FONTS/BarlowSemiCondensed-Bold.ttf"); }
+html:root:not(#x) {
+  color-scheme: dark;
+  /* the front page (tools/manual_html.py) */
+  --paper: #08090b; --sheet: #15181c; --rule: #26292f; --ink: #f0f2f5; --muted: #9097a0;
+  --hot: #5ec8f2; --hot-t: #10303d; --cool: #5ec8f2; --cool-t: #0f2530; --hot-ink: #7fd6f6;
+  /* the installer (web/installer.html) */
+  --bg: #08090b; --fg: #f0f2f5; --dim: #9097a0; --accent: #5ec8f2; --on-accent: #08090b; --bad: #ff7a6a; --focus: #a8e4fa;
+  /* the backup page (web/backup/index.html) */
+  --ground: #08090b; --card: #15181c; --teal: #5ec8f2; --accent-ink: #7fd6f6;
+}
+html:root:not(#x) body {
+  font-family: "Barlow SC", "Barlow Semi Condensed", "Segoe UI", Arial, sans-serif;
+  font-weight: 500; letter-spacing: .01em;
+}
+html:root:not(#x) h1, html:root:not(#x) h2, html:root:not(#x) h3 { font-weight: 700; letter-spacing: .01em; }
+html:root:not(#x) h1 { color: #fff; }
+html:root:not(#x) h2 { border-top-color: #26292f; }
+html:root:not(#x) img { max-width: 240px; border-radius: 6px; margin: 0 .6rem .6rem 0; box-shadow: 0 0 0 1px #26292f; }
+html:root:not(#x) button { font-family: inherit; font-weight: 700; }
+html:root:not(#x) code, html:root:not(#x) pre { color: #d6dbe1; }
+/* the brand line on every page */
+.af-brand { font: 700 13px/1 "Barlow SC", Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #5ec8f2;
+            padding: 10px 16px 0; max-width: 46rem; margin: 0 auto; }
+.af-brand span { color: #6c727a; font-weight: 500; letter-spacing: .08em; margin-left: .6em; }
+/* the language buttons (lang.js) */
+.af-lang { display: flex; justify-content: flex-end; gap: 4px; max-width: 46rem; margin: 0 auto; padding: 10px 16px 0; }
+html:root:not(#x) .af-lang button { font: 600 14px/1 "Barlow SC", Arial, sans-serif; color: #9097a0; background: none; border: 1px solid transparent;
+  border-radius: 4px; padding: 7px 10px; margin: 0; min-height: 0; width: auto; cursor: pointer; }
+html:root:not(#x) .af-lang button:hover { color: #f0f2f5; }
+html:root:not(#x) .af-lang button[aria-pressed="true"] { color: #5ec8f2; border-color: #26292f; background: #15181c; }
+html:root:not(#x) .af-lang button:focus-visible { outline: 2px solid #a8e4fa; outline-offset: 2px; }
+main[hidden], html:root:not(#x) button.lang { display: none; }

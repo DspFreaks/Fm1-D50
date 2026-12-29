@@ -1,0 +1,10 @@
+*.bin
+# Roland's ROMs and dumps: never in the repository
+D50 files/
+roms/
+*.rom
+dist/
+__pycache__/
+node_modules/
+fm1base/build/
+fm1base/web/words/

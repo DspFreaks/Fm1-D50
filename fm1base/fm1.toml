@@ -1,0 +1,47 @@
+# The D-50 on fm1-base (tools/build.py in a checkout of fm1-base with data_lo: FM1-BASE.md). Build:
+#   python3 tools/build.py ../fm1-d50/fm1base --no-ble          (in the fm1-base checkout, beside this repository)
+name = "D50"
+title = "Fm1-D50"
+id_prefix = "FM-1_50"
+usb_manufacturer = "DspFreaks"
+usb_product = "Fm1-D50"
+# the app area [0x4000, 0x4E000) and the data area from 0x4E000: the D-50's data (the samples and six banks, 580 040 bytes, tools/d50_pack.js)
+# at its start, up to 0xDE000; the panel's calibration in 0xDE000..0xDFFFF, the settings at 0xFC000 (app.h APP_STORE_MAP). Issue #7: the
+# app area was [0x4000, 0x5B000), the image is about 175 KB
+data_lo = 0x4E000
+# the D-50's data as the resource region (app.h APP_RES_BASE): in the package, written by the update loader after the app
+resources = "../roms/out/d50_fm1base.fdat"
+resources_what = "D-50 data"
+# any D-50 data of up to the region's size, written by the host (the install page takes your own .fdat): the file above is optional
+# at build time (no Roland data on GitHub: the build there has none and carries no region)
+resources_var = true
+resources_magic = "FDAT"
+backup = true
+emu = ["data"]                   # the browser emulator keeps its data area (the D-50 data you load: web/emu/app.js, issue #40)
+words = "words.tsv"
+ble = false
+cpu2 = true
+cpu2_fallback = true
+# the key scan's rate: lib/touch's velocity (app.h APP_TOUCH) was measured at 10 kHz (each key read every 2.2 ms)
+input_hz = 10000
+# the CPU at 396 MHz, JieLi's top (fm1-base FM1B_CPU_396), after the boot guard's choice: two hung starts fall back to 360. The heaviest
+# factory patches need it for 16 voices (issue #13)
+cpu_clock = 396
+# the engine: C++ (third_party/picofaced5), one unit at -O2 with the C it needs (d50_unit.cpp); the flags the engine was first built with on M-VAVE's SDK
+o2 = ["d50_unit.cpp"]
+o2_cflags = ["-std=c++1z", "-fno-exceptions", "-fno-rtti", "-fno-threadsafe-statics", "-nostdinc++", "-fno-unroll-loops", "-fno-vectorize",
+             "-fno-slp-vectorize", "-DD5_REVERB_INT16", "-DD5_REVERB_EXTERNAL_POOL", "-DFM1_BASE=1"]
+# the engine's audio code in RAM (d5_hot.h D5_HOT); Patch::render_part hands the other core its job through the platform (d50.cpp
+# split_begin, split_wait: once a block, XIP code by design)
+ram_code_allow = ["_ZN2d55Patch11render_partEPfS1_iPKNS0_5SplitE"]
+include = ["../d50", "../d50/cxx", "../third_party/picofaced5/include", "../roms/gen"]
+device_include = ["inc"]
+vendored = ["../third_party/"]
+tagline = "the Roland D-50 on the FM-1 (PicoFaceD5)"
+repo = "https://github.com/DspFreaks/Fm1-D50"
+licence = "GPL-3.0-only"
+authors = ["mwedmark", "DspFreaks"]
+description = "The PicoFaceD5 D-50 engine on fm1-base, with a flash layout that has room for the D-50's sample data."
+tags = ["synth"]
+install = "https://dspfreaks.github.io/Fm1-D50/install/"
+screenshot = "docs/img/screen.png"
