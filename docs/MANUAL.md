@@ -9,8 +9,8 @@ The screens, the FM-1's keys and knobs, MIDI and SysEx. To install it, see [INST
 
 ## The screen
 
-At start the screen shows the D-50's power-on message for two seconds, always in the LCD at true size and whatever view is chosen:
-`Fm1-D50`. Then the chosen view follows.
+At power-on a white screen shows the name and the firmware's version. Then the screen shows the D-50's power-on message for two seconds, always in the LCD at true size and whatever view is chosen:
+`Fm1-D50`, with the firmware's version under it (`v1.4`). Then the chosen view follows.
 
 HOME steps through three views:
 

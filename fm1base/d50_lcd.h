@@ -175,6 +175,12 @@ static void lcd_boot_screen(void)
 {
     lcd_clear();
     lcd_put(0, 16, "Fm1-D50", LCD_COLS);
+    {                                            /* the firmware's version under the name: v1.4 (APP_VERSION, build.py --release; DEV without it) */
+        static const char v[] = "v" APP_VERSION;
+        const char *t = v[1] >= '0' && v[1] <= '9' ? v : v + 1;
+        const uint32_t n = (uint32_t)(sizeof v - 1u) - (uint32_t)(t - v);
+        lcd_put(1, n < 7u ? 16u + (7u - n) / 2u : 16u, t, LCD_COLS);
+    }
 }
 /* The panel's own messages (the D-50 has none of them: CHASE ON, LCD AMBER and so on): the lower line, from where "Complete ." stands,
  * over the screen that shows */

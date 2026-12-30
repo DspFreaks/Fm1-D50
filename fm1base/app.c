@@ -693,6 +693,8 @@ void app_init(void)
     d50_program(set.program);
     bound = d50_bind_flash();
     set.bank = (uint8_t)d50_current_bank();
+    if (bound)
+        set.program = (uint8_t)d50_current_program();   /* (the screen's number is the sound's, whatever the bind chose) */
     tune_apply();                            /* (after the bind: it empties the engine's queue) */
 }
 

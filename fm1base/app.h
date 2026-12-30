@@ -7,6 +7,7 @@
 #define APP_NAME "Fm1-D50"
 #define APP_MAKER "DspFreaks"
 #define APP_SPLASH_RGB RGB(40, 90, 200)
+#define APP_TAGLINE "v" APP_VERSION      /* under the name on the white screen at power-on: the firmware's version (build.py --release) */
 #define APP_BLOCK 128u                   /* frames per audio block: 2.9 ms at 44.1 kHz */
 #define APP_TOUCH                        /* velocity from the keys (lib/touch.h; fm1.toml input_hz = 10000, as it was measured at) */
 

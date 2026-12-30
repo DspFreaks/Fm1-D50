@@ -1325,8 +1325,8 @@ extern "C" unsigned d50_cores(void)
 
 extern "C" void d50_program(unsigned program)
 {
+    if (!ready) { program_now = program; return; }   // (before the data: kept for the bind, which checks it; d50_programs() is still 1 here)
     program %= d50_programs();
-    if (!ready) { program_now = program; return; }
     build_program(program);
 }
 

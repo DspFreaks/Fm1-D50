@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Builds the Fm1-D50 firmware package on Linux or WSL, without Roland data: dist/fm1-d50vVERSION.fwsc and the install page in dist/page/.
-#   tools/dspfreaks/build.sh [VERSION]        (default 1.3)
+#   tools/dspfreaks/build.sh [VERSION]        (default 1.4)
 # Needs git, curl, xz, make, Python 3 and Pillow with raqm (Debian, Ubuntu: apt install git curl xz-utils make python3-pil libfribidi0 libraqm0).
 # WORK: where fm1-base, JieLi's toolchain and three files of the AC79 SDK go (default ../fm1-platform; downloaded once).
 set -euo pipefail
-version="${1:-1.3}"
+version="${1:-1.4}"
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"; cd "$repo"
 work="$(realpath -m "${WORK:-$repo/../fm1-platform}")"; base="$work/fm1-base"
 python3 -c "from PIL import features; assert features.check('raqm'), 'Pillow without raqm'"
