@@ -40,6 +40,18 @@ namespace d5 {
 
 enum class Waveform : uint8_t { kSquare = 0, kSawtooth = 1 };
 
+// fm1-d50: high notes at twice the rate. The wave is computed as it stands, sample by sample, so the harmonics that do not fit under half the
+// sample rate come back as tones that are not the note's; from the top octaves they land under it, where nothing covers them (Horn Section's
+// C6 under pressure: a flutter 33 dB down). A partial whose square runs at D5_OS_HZ or more computes two points a sample and takes one through
+// an 11-tap half-band filter (-0.7 dB at 12 kHz, -44 dB and more over 28 kHz, what would fold under 4 kHz). Lower notes: as before, bit for
+// bit. The choice is made at the note's start, so nothing switches while it sounds.
+#ifndef D5_OS_HZ
+#define D5_OS_HZ 380.0f
+#endif
+#ifndef D5_OS_EDGE
+#define D5_OS_EDGE 1.5f
+#endif
+
 struct SynthSpec {
     Waveform waveform = Waveform::kSawtooth;
     float pulse_width = 0.5f;      // 0..1, panel "WG Pulse Width"
@@ -204,6 +216,14 @@ public:
         dc_out_ = 0.0f;
 
         inc_ = freq_ / sr_;
+        os_ = freq_ >= D5_OS_HZ;
+        if (os_) {
+            inc_ *= 0.5f;                       // (a step of the wave: half a sample)
+            phase_ = 4.0f * inc_;               // the filter is 4 steps late: the wave starts that much ahead
+            while (phase_ >= 1.0f) phase_ -= 1.0f;
+            for (float& v : os_odd_) v = 0.0f;
+            for (float& v : os_mid_) v = 0.0f;
+        }
         tvf_.start(spec_.tvf_env, sr_);
         tva_.start(spec_.tva_env, sr_);
     }
@@ -270,6 +290,10 @@ public:
         res_on_ = false;
         if (cv > 128.0f) {
             edge_frac_ = 0.5f * fast_exp2(-(cv - 128.0f) * (1.0f / 16.0f));
+            if (os_) {                          // fm1-d50: a slope of 1.5 steps at least (D5_OS_HZ): shorter ones are jumps, and come back
+                const float least = D5_OS_EDGE * inc_ * mod.pitch;
+                if (edge_frac_ < least) edge_frac_ = least < 0.5f ? least : 0.5f;
+            }
             inv_edge_ = 1.0f / edge_frac_;
             if (spec_.resonance > 0.0f) {
                 res_on_ = true;
@@ -354,6 +378,17 @@ public:
     // lives in locals for the whole chunk.
     void D5_HOT_TAG(d5_synth_run, run)(int m, float& pitch_io, float dpitch, float& amp_io, float damp,
                                        float* __restrict out, float* __restrict dcs) {
+        if (os_) run_at<true>(m, pitch_io, dpitch, amp_io, damp, out, dcs);
+        else run_at<false>(m, pitch_io, dpitch, amp_io, damp, out, dcs);
+    }
+
+    // DC of this partial's contribution next() just returned (see above).
+    float dc() const { return dc_out_; }
+
+private:
+    template <bool kTwice>
+    D5_INL void run_at(int m, float& pitch_io, float dpitch, float& amp_io, float damp,
+                       float* __restrict out, float* __restrict dcs) {
         float pitch = pitch_io, amp_m = amp_io;
         if (!active_) {
             for (int k = 0; k < m; ++k) { pitch += dpitch; amp_m += damp; out[k] = 0.0f; dcs[k] = 0.0f; }
@@ -385,6 +420,8 @@ public:
             amp_m += damp;
             if (!active) { out[k] = 0.0f; dcs[k] = 0.0f; dc_last = 0.0f; continue; }
 
+            float o;
+            for (int step = kTwice ? 0 : 1; step < 2; ++step) {
             // The chip's square: a rising cosine edge, a high shelf, a falling
             // edge, a low shelf -- with playback starting in the centre of the
             // first edge (munt shifts relWavePos by half the cosine). All
@@ -393,7 +430,6 @@ public:
             float rel = phase + half_e;
             if (rel > 1.0f) rel -= 1.0f;
 
-            float o;
             if (rel < e) {
                 o = -fast_cos(0.5f * rel * inv_e);
             } else if (rel < e_h) {
@@ -454,6 +490,16 @@ public:
 
             phase += inc * pitch;
             if (phase >= 1.0f) phase -= 1.0f;
+            if (kTwice && step == 0) {              // the point between two samples: the filter's middle tap, 4 steps late
+                os_mid_[2] = os_mid_[1]; os_mid_[1] = os_mid_[0]; os_mid_[0] = o;
+            }
+            }
+            if (kTwice) {
+                float* const q = os_odd_;
+                const float x = o;
+                o = 0.5f * os_mid_[2] + 0.309226354f * (q[1] + q[2]) - 0.080319971f * (q[0] + q[3]) + 0.021093617f * (x + q[4]);
+                q[4] = q[3]; q[3] = q[2]; q[2] = q[1]; q[1] = q[0]; q[0] = x;
+            }
 
             const float tva = tva_.next();
             if (tva_.finished()) active = false;
@@ -474,10 +520,6 @@ public:
         pitch_io = pitch; amp_io = amp_m;
     }
 
-    // DC of this partial's contribution next() just returned (see above).
-    float dc() const { return dc_out_; }
-
-private:
     static constexpr float kPi = 3.14159265358979323846f;
     static constexpr float kLog2Range = 8.6438561897747246f;   // log2(400)
 
@@ -493,6 +535,9 @@ private:
     float freq_ = 440.0f;
     float inc_ = 0.0f;
     float phase_ = 0.0f;
+    bool os_ = false;              // fm1-d50: two points a sample (D5_OS_HZ), and the filter's past ones
+    float os_odd_[5] = {};
+    float os_mid_[3] = {};
     float base_cv_ = 128.0f;       // cutoffVal at env 0, chip units
     float env_units_ = 0.0f;       // chip units per unit of envelope level
     // Ceiling of the composed cutoff (base + envelope + modulation). munt
