@@ -718,6 +718,7 @@ static struct {
     uint8_t xfer_item;                           /* the Data Transfer page's item: d50.h D50_XFER_* (K1) */
     uint8_t xfer_on;                             /* a transfer started from the page is under way (d50_transfer) */
     uint32_t boot_until;                         /* the power-on message (#81) until this plat_ms; 0 when it has gone */
+    uint8_t data_new;                            /* new D-50 data was just written: the restart that starts on it is due (app_frame) */
 } ui;
 
 /* Master Tune and Key Transpose as SAVE kept them (issue #57). The D-50 keeps both over a power cycle: at start-up 0x233C copies its
@@ -1594,10 +1595,11 @@ static void draw(void)
         lcd_draw((int32_t)(VIEW_MID_H - lcd_height(pitch)) / 2, pitch);
     } else if (!bound) {
         /* Fm1-D50: what is missing and what to do, not only that it is: no data, or data this firmware cannot use (another mark, no bank) */
-        const int wrong = app_d50_data(0) != 0;
-        view_name(wrong ? "Wrong data file" : "No sounds yet", 6, 82);
-        cv_text(10, 96, &FONT_B, wrong ? "Write your D-50 data again" : "Load your D-50 sounds", B1_TEXT);
-        cv_text(10, 118, &FONT_B, "with the Fm1-D50 editor.", B1_ACC);
+        /* (data just written is not wrong: the engine only looks at it at the restart, a moment later) */
+        const int wrong = !ui.data_new && app_d50_data(0) != 0;
+        view_name(ui.data_new ? "Data received" : wrong ? "Wrong data file" : "No sounds yet", 6, 82);
+        cv_text(10, 96, &FONT_B, ui.data_new ? "The FM-1 restarts now" : wrong ? "Write your D-50 data again" : "Load your D-50 sounds", B1_TEXT);
+        cv_text(10, 118, &FONT_B, ui.data_new ? "to load your sounds." : "with the Fm1-D50 editor.", B1_ACC);
     } else if ((set.lcd & LCD_SHOWN) || ui.page != LCD_PAGE_PLAY) {   /* the D-50's play screen or an edit page (the FM-1 view: folded);
                                                                        * bank 1 the internal memory, the others cards */
         uint32_t pitch = lcd_pitch();
@@ -1698,7 +1700,7 @@ void app_frame(void)
         stamped = 1;
         stamp0 = res_stamp();
     } else if (!restart_at && res_stamp() != stamp0)   /* new D-50 data was written: say so a moment, then start on it */
-        restart_at = (now + 2500u) | 1u;
+        restart_at = (now + 2500u) | 1u, ui.data_new = ui.redraw = 1;
     if (restart_at && (int32_t)(now - restart_at) >= 0)
         plat_restart();
     input();
