@@ -67,7 +67,7 @@ Only Editor Pro and the sound packs are paid, and both are optional: buy them on
 | On-screen and computer keyboard | ✅ | ✅ |
 | Follows the FM-1's SELECT and PRESETS | ✅ | ✅ |
 | MIDI keyboard connected to the computer | ✅ | ✅ |
-| Bender, modulation, aftertouch and joystick on screen | – | ✅ |
+| Bender, modulation, aftertouch and joystick on screen | ✅ | ✅ |
 | Live view, full screen with large buttons | – | ✅ |
 | **Editing** | | |
 | Every D-50 parameter, heard as you move it | – | ✅ |

@@ -67,7 +67,7 @@ El firmware y Editor Lite son gratis y siempre lo serán. También lo es tocar t
 | Teclado en pantalla y con el del ordenador | ✅ | ✅ |
 | Sigue los mandos SELECT y PRESETS del FM-1 | ✅ | ✅ |
 | Teclado MIDI conectado al ordenador | ✅ | ✅ |
-| Bender, modulación, aftertouch y joystick en pantalla | – | ✅ |
+| Bender, modulación, aftertouch y joystick en pantalla | ✅ | ✅ |
 | Vista en vivo, a pantalla completa y con botones grandes | – | ✅ |
 | **Editar** | | |
 | Todos los parámetros del D-50, y se oyen al moverlos | – | ✅ |
