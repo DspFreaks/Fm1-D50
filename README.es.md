@@ -7,7 +7,7 @@ efectos, desde las teclas del FM-1 o por MIDI.
 
 **[Instálalo](https://dspfreaks.github.io/Fm1-D50/)** · [Editor Lite](https://fm1-d50-lite.pages.dev) (gratis) · [Editor Pro](https://fm1-d50-pro.pages.dev) · [Manual](docs/MANUAL.md) (en inglés) · [Versiones](https://github.com/DspFreaks/Fm1-D50/releases) · [Avisar de un fallo](https://github.com/DspFreaks/Fm1-D50/issues)
 
-![Fantasia en el FM-1: el número, el nombre y los medidores LED](docs/img/screen.png)
+<img src="docs/img/screen.png" width="240" height="240" alt="Fantasia en el FM-1: el número, el nombre y los medidores LED"> <img src="docs/img/card.webp" width="240" height="240" alt="Fm1-D50, sintetizador lineal: las teclas del D-50 hasta el horizonte">
 
 ## Qué hace
 

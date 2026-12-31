@@ -7,7 +7,7 @@ effects, from the FM-1's keys or over MIDI.
 
 **[Install it](https://dspfreaks.github.io/Fm1-D50/)** · [Editor Lite](https://fm1-d50-lite.pages.dev) (free) · [Editor Pro](https://fm1-d50-pro.pages.dev) · [Manual](docs/MANUAL.md) · [Releases](https://github.com/DspFreaks/Fm1-D50/releases) · [Report a fault](https://github.com/DspFreaks/Fm1-D50/issues)
 
-![Fantasia on the FM-1: the patch number, the name and the LED meters](docs/img/screen.png)
+<img src="docs/img/screen.png" width="240" height="240" alt="Fantasia on the FM-1: the patch number, the name and the LED meters"> <img src="docs/img/card.webp" width="240" height="240" alt="Fm1-D50, linear synthesizer: the D-50's keys going off to the horizon">
 
 ## What it does
 
