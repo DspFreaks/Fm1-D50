@@ -66,7 +66,7 @@ El firmware y Editor Lite son gratis y siempre lo serán. También lo es tocar t
 | Pulsar un sonido y oírlo en el FM-1 | ✅ | ✅ |
 | Teclado en pantalla y con el del ordenador | ✅ | ✅ |
 | Sigue los mandos SELECT y PRESETS del FM-1 | ✅ | ✅ |
-| Teclado MIDI conectado al ordenador | – | ✅ |
+| Teclado MIDI conectado al ordenador | ✅ | ✅ |
 | Bender, modulación, aftertouch y joystick en pantalla | – | ✅ |
 | Vista en vivo, a pantalla completa y con botones grandes | – | ✅ |
 | **Editar** | | |
