@@ -55,8 +55,9 @@ Only Editor Pro and the sound packs are paid, and both are optional: buy them on
 | One-file backup, to format or change computer | ✅ | ✅ |
 | **Your sounds** | | |
 | Load your own D-50's ROMs and `.syx` banks | ✅ | ✅ |
-| Libraries open at once | 1 | As many as you like |
-| Files with several banks, and whole folders | First bank only | ✅ |
+| Libraries open at once | Up to 3 | As many as you like |
+| Files with several banks | Up to 3 libraries | ✅ |
+| Whole folders | – | ✅ |
 | Search by name | ✅ | ✅ |
 | Filter by category, favourites, recently used | – | ✅ |
 | Your own selections, for a song or a concert | – | ✅ |
@@ -86,7 +87,7 @@ Only Editor Pro and the sound packs are paid, and both are optional: buy them on
 
 ### Lite: load it and play
 
-One library in sight, the D-50's LCD at the top and a keyboard below. Click a name and the FM-1 plays it.
+Up to three libraries of 64 sounds, the D-50's LCD at the top and a keyboard below. Click a name and the FM-1 plays it.
 
 ![Editor Lite: one library of 64 sounds, the LCD and the keyboard](docs/img/editors/lite-library.png)
 

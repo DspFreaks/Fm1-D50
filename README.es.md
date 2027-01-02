@@ -55,8 +55,9 @@ El firmware y Editor Lite son gratis y siempre lo serán. También lo es tocar t
 | Copia de seguridad en un archivo, para formatear o cambiar de equipo | ✅ | ✅ |
 | **Tus sonidos** | | |
 | Cargar las ROM de tu propio D-50 y bancos `.syx` | ✅ | ✅ |
-| Librerías abiertas a la vez | 1 | Las que quieras |
-| Archivos con varios bancos y carpetas enteras | Solo el primer banco | ✅ |
+| Librerías abiertas a la vez | Hasta 3 | Las que quieras |
+| Archivos con varios bancos | Hasta 3 librerías | ✅ |
+| Carpetas enteras | – | ✅ |
 | Buscar por nombre | ✅ | ✅ |
 | Filtrar por categoría, favoritos, usados hace poco | – | ✅ |
 | Selecciones propias, para una canción o un concierto | – | ✅ |
@@ -86,7 +87,7 @@ El firmware y Editor Lite son gratis y siempre lo serán. También lo es tocar t
 
 ### Lite: cargar y tocar
 
-Una librería a la vista, el LCD del D-50 arriba y un teclado abajo. Pulsas un nombre y suena en el FM-1.
+Hasta tres librerías de 64 sonidos, el LCD del D-50 arriba y un teclado abajo. Pulsas un nombre y suena en el FM-1.
 
 ![Editor Lite: una librería de 64 sonidos, el LCD y el teclado](docs/img/editors/lite-library.png)
 
